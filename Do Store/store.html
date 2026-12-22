@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKu - Toko Online Modern</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <script src="script.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" onclick="showPage('home')">
+        <i class="fas fa-store"></i> Do Store
+      </a>
+      <nav class="nav">
+        <a href="#" class="nav-link active" onclick="showPage('home')">Beranda</a>
+        <a href="#" class="nav-link" onclick="showPage('products')">Produk</a>
+        <a href="#" class="nav-link" onclick="showPage('checkout')">Checkout</a>
+      </nav>
+      <button class="cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Keranjang</h2>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Items will be rendered here -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cartTotal">Rp 0</strong>
+      </div>
+      <button class="btn btn-primary" onclick="goToCheckout()">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Home Page -->
+    <section class="page active" id="homePage">
+      <div class="hero">
+        <div class="container">
+          <h1>Belanja Mudah, Hidup Lebih Bahagia</h1>
+          <p>Temukan produk terbaik dengan harga terjangkau. Pengiriman cepat ke seluruh Indonesia.</p>
+          <button class="btn btn-primary" onclick="showPage('products')">Jelajahi Produk</button>
+        </div>
+      </div>
+      <div class="container section">
+        <h2 class="section-title">Kategori Populer</h2>
+        <div class="category-grid">
+          <div class="category-card" onclick="filterByCategory('Elektronik')">
+            <i class="fas fa-laptop"></i>
+            <span>Elektronik</span>
+          </div>
+          <div class="category-card" onclick="filterByCategory('Fashion')">
+            <i class="fas fa-tshirt"></i>
+            <span>Fashion</span>
+          </div>
+          <div class="category-card" onclick="filterByCategory('Rumah')">
+            <i class="fas fa-home"></i>
+            <span>Rumah</span>
+          </div>
+          <div class="category-card" onclick="filterByCategory('Olahraga')">
+            <i class="fas fa-dumbbell"></i>
+            <span>Olahraga</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Page -->
+    <section class="page" id="productsPage">
+      <div class="container section">
+        <h2 class="section-title">Semua Produk</h2>
+        <div class="products-layout">
+          <!-- Filter Sidebar -->
+          <aside class="filter-box">
+            <h3>Filter</h3>
+            <div class="filter-group">
+              <label>Kategori</label>
+              <select id="filterCategory" onchange="applyFilters()">
+                <option value="">Semua</option>
+                <option value="Elektronik">Elektronik</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Rumah">Rumah</option>
+                <option value="Olahraga">Olahraga</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Harga Maksimum</label>
+              <input type="range" id="filterPrice" min="0" max="5000000" step="100000" value="5000000" oninput="updatePriceLabel(); applyFilters()">
+              <span id="priceLabel">Rp 5.000.000</span>
+            </div>
+            <div class="filter-group">
+              <label>Urutkan</label>
+              <select id="filterSort" onchange="applyFilters()">
+                <option value="default">Default</option>
+                <option value="price-asc">Harga: Rendah ke Tinggi</option>
+                <option value="price-desc">Harga: Tinggi ke Rendah</option>
+                <option value="name">Nama A-Z</option>
+              </select>
+            </div>
+            <button class="btn btn-outline" onclick="resetFilters()">Reset Filter</button>
+          </aside>
+
+          <!-- Product Grid -->
+          <div class="product-grid" id="productGrid">
+            <!-- Products will be rendered here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout Page -->
+    <section class="page" id="checkoutPage">
+      <div class="container section">
+        <h2 class="section-title">Checkout</h2>
+        <div class="checkout-layout">
+          <form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)">
+            <h3>Informasi Pengiriman</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="name" required placeholder="Masukkan nama lengkap">
+              </div>
+              <div class="form-group">
+                <label>No. Telepon</label>
+                <input type="tel" id="phone" required placeholder="08xxxxxxxxxx">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="email" required placeholder="email@contoh.com">
+            </div>
+            <div class="form-group">
+              <label>Alamat Lengkap</label>
+              <textarea id="address" rows="3" required placeholder="Jalan, RT/RW, Kelurahan, Kecamatan"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Kota</label>
+                <input type="text" id="city" required placeholder="Jakarta">
+              </div>
+              <div class="form-group">
+                <label>Kode Pos</label>
+                <input type="text" id="postal" required placeholder="12345">
+              </div>
+            </div>
+            <h3>Metode Pembayaran</h3>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="transfer" checked>
+                <span><i class="fas fa-university"></i> Transfer Bank</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod">
+                <span><i class="fas fa-money-bill-wave"></i> COD</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="ewallet">
+                <span><i class="fas fa-wallet"></i> E-Wallet</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Buat Pesanan</button>
+          </form>
+
+          <div class="order-summary">
+            <h3>Ringkasan Pesanan</h3>
+            <div class="summary-items" id="summaryItems">
+              <!-- Summary items -->
+            </div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summarySubtotal">Rp 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Ongkir</span>
+              <span id="summaryShipping">Rp 15.000</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <strong id="summaryTotal">Rp 0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Page -->
+    <section class="page" id="successPage">
+      <div class="container section success-box">
+        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+        <h2>Pesanan Berhasil!</h2>
+        <p>Terima kasih telah berbelanja di Do Store. Pesanan Anda sedang diproses.</p>
+        <p class="order-id">ID Pesanan: <strong id="orderId"></strong></p>
+        <button class="btn btn-primary" onclick="showPage('home')">Kembali ke Beranda</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Do Store. Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
